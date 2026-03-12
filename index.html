@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>El Rancho — Ropa Vaquera Auténtica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Barlow+Condensed:wght@300;400;600&display=swap" rel="stylesheet"/>
+
+  <style>
+  /* ═══════════════════════════════════════════
+     RESET & VARIABLES
+  ═══════════════════════════════════════════ */
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+
+  :root {
+    --negro:      #0e0a06;
+    --cuero:      #4a2010;
+    --cuero-m:    #7a3c1a;
+    --cobre:      #b5642a;
+    --arena:      #d4a96a;
+    --trigo:      #e8cc8a;
+    --crema:      #f5edd8;
+    --polvo:      #c4b49a;
+    --denim:      #1e3a52;
+    --cielo:      #4a8ab5;
+    --rojo:       #8b2e18;
+    --verde-ok:   #2d6a4f;
+    --font-d:     'Cinzel', serif;
+    --font-b:     'Crimson Pro', serif;
+    --font-u:     'Barlow Condensed', sans-serif;
+    --r:          999px;
+  }
+
+  body {
+    font-family: var(--font-b);
+    background: var(--negro);
+    color: var(--crema);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ═══════════════════════════════════════════
+     NAVBAR
+     sticky: se pega al top al hacer scroll.
+     backdrop-filter: efecto vidrio esmerilado.
+     z-index alto: siempre encima del contenido.
+  ═══════════════════════════════════════════ */
+  .navbar {
+    position: sticky; top:0; z-index:200;
+    display: flex; align-items:center; justify-content:space-between;
+    padding: 1rem 3rem;
+    background: rgba(14,10,6,0.92);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(181,100,42,0.2);
+  }
+  .navbar-logo {
+    font-family: var(--font-d);
+    font-size: 1.45rem; color: var(--trigo);
+    letter-spacing: 0.06em; cursor:pointer;
+  }
+  .navbar-logo em { color:var(--cobre); font-style:italic; }
+  .navbar-links { display:flex; gap:2rem; list-style:none; }
+  .navbar-links a {
+    font-family: var(--font-u); font-size:0.76rem;
+    letter-spacing:0.28em; text-transform:uppercase;
+    text-decoration:none; color:rgba(245,237,216,0.55);
+    transition: color 0.2s;
+  }
+  .navbar-links a:hover,
+  .navbar-links a.activo { color:var(--arena); }
+  .navbar-carrito {
+    font-family: var(--font-u); font-size:0.76rem;
+    font-weight:600; letter-spacing:0.2em; text-transform:uppercase;
+    color:var(--negro); background:var(--arena);
+    border:none; padding:0.6rem 1.7rem;
+    border-radius:var(--r); cursor:pointer;
+    transition: background 0.2s, transform 0.2s;
+    position:relative;
+  }
+  .navbar-carrito:hover { background:var(--trigo); transform:translateY(-2px); }
+  .carrito-badge {
+    position:absolute; top:-6px; right:-6px;
+    background:var(--rojo); color:#fff;
+    font-size:0.6rem; font-weight:700;
+    width:18px; height:18px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    display:none;
+  }
+
+  /* ═══════════════════════════════════════════
+     SISTEMA DE PÁGINAS (SPA)
+     Solo la página con clase .pagina--activa
+     es visible. Las demás tienen display:none.
+  ═══════════════════════════════════════════ */
+  .pagina { display:none; }
+  .pagina--activa { display:block; }
+
+  /* ═══════════════════════════════════════════
+     ── PÁGINA 1: INICIO / HERO ──
+  ═══════════════════════════════════════════ */
+  .hero {
+    position:relative; min-height:100svh;
+    display:flex; flex-direction:column;
+    justify-content:center; overflow:hidden;
+  }
+  /* Fondo fotográfico */
+  .hero-bg {
+    position:absolute; inset:0; z-index:0;
+  }
+  .hero-bg img {
+    width:100%; height:100%;
+    object-fit:cover; object-position:center 20%;
+    display:block;
+  }
+  /* Overlay degradado oscuro para legibilidad */
+  .hero-overlay {
+    position:absolute; inset:0; z-index:1;
+    background: linear-gradient(
+      130deg,
+      rgba(14,10,6,0.93) 0%,
+      rgba(14,10,6,0.6) 50%,
+      rgba(30,58,82,0.4) 100%
+    );
+    pointer-events:none;
+  }
+  /* Textura de grano analógico */
+  .hero-grain {
+    position:absolute; inset:0; z-index:2;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+    background-size:150px; pointer-events:none; opacity:0.5;
+  }
+  /* Contenido del hero */
+  .hero-contenido {
+    position:relative; z-index:3;
+    padding: 0 3rem; max-width:800px;
+  }
+  .hero-sello {
+    display:inline-flex; align-items:center; gap:0.8rem;
+    font-family:var(--font-u); font-size:0.68rem;
+    letter-spacing:0.5em; text-transform:uppercase;
+    color:var(--cobre); margin-bottom:1.5rem;
+    opacity:0; animation: entrar 0.9s ease 0.1s both;
+  }
+  .hero-sello::before, .hero-sello::after {
+    content:''; display:block; width:28px; height:1px;
+    background:var(--cobre); opacity:0.7;
+  }
+  .hero-titulo {
+    font-family:var(--font-d);
+    /* clamp: escala fluido entre 3rem y 7rem según pantalla */
+    font-size: clamp(3rem, 7.5vw, 7rem);
+    font-weight:900; line-height:0.92;
+    color:var(--crema);
+    text-shadow: 0 3px 0 rgba(0,0,0,0.8), 0 10px 40px rgba(0,0,0,0.5);
+    opacity:0; animation: entrar 1s ease 0.25s both;
+  }
+  .hero-titulo-sub {
+    display:block; font-family:var(--font-b);
+    font-style:italic; font-weight:300;
+    font-size:0.55em; color:var(--arena);
+    letter-spacing:0.12em; margin-top:0.2em;
+  }
+  .hero-linea {
+    width:70px; height:2px; margin:2rem 0;
+    background: linear-gradient(to right, var(--cobre), var(--trigo), transparent);
+    opacity:0; animation: entrar 0.8s ease 0.4s both;
+  }
+  .hero-parrafo {
+    font-size: clamp(1rem, 1.8vw, 1.2rem);
+    font-style:italic; line-height:1.8;
+    color:rgba(245,237,216,0.75);
+    max-width:46ch; margin-bottom:2.8rem;
+    opacity:0; animation: entrar 0.8s ease 0.5s both;
+  }
+  .hero-botones {
+    display:flex; gap:1.2rem; flex-wrap:wrap;
+    opacity:0; animation: entrar 0.8s ease 0.65s both;
+  }
+  /* Botón principal "Saber más" */
+  .btn-principal {
+    position:relative; overflow:hidden;
+    display:inline-flex; align-items:center; gap:0.6rem;
+    font-family:var(--font-u); font-size:0.82rem;
+    font-weight:700; letter-spacing:0.28em; text-transform:uppercase;
+    color:var(--negro);
+    background: linear-gradient(135deg, var(--cobre), var(--arena));
+    border:none; padding:1.1rem 3rem;
+    border-radius:var(--r); cursor:pointer;
+    box-shadow: 0 8px 28px rgba(181,100,42,0.45);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .btn-principal::before {
+    content:''; position:absolute; inset:0;
+    background:rgba(255,255,255,0.18);
+    transform:scaleX(0); transform-origin:left;
+    transition:transform 0.35s ease;
+    border-radius:inherit;
+  }
+  .btn-principal:hover::before { transform:scaleX(1); }
+  .btn-principal:hover { transform:translateY(-3px); box-shadow:0 16px 40px rgba(181,100,42,0.55); }
+
+  .btn-ghost {
+    display:inline-flex; align-items:center; gap:0.6rem;
+    font-family:var(--font-u); font-size:0.82rem;
+    font-weight:400; letter-spacing:0.22em; text-transform:uppercase;
+    color:rgba(245,237,216,0.7);
+    background:transparent;
+    border:1px solid rgba(245,237,216,0.3);
+    padding:1.1rem 2.8rem; border-radius:var(--r); cursor:pointer;
+    transition: all 0.25s;
+  }
+  .btn-ghost:hover { color:var(--negro); background:var(--crema); border-color:var(--crema); transform:translateY(-3px); }
+
+  /* Productos en faja inferior del hero */
+  .hero-productos {
+    position:relative; z-index:3;
+    padding:2rem 3rem 3rem;
+    background: linear-gradient(to bottom, transparent, rgba(14,10,6,0.97) 40%, var(--negro) 100%);
+    margin-top:auto;
+  }
+  .hero-productos-head {
+    display:flex; justify-content:space-between; align-items:baseline;
+    margin-bottom:1.4rem;
+  }
+  .hero-productos-titulo {
+    font-family:var(--font-d); font-size:1.1rem; color:var(--trigo);
+  }
+  .ver-todo-link {
+    font-family:var(--font-u); font-size:0.68rem;
+    letter-spacing:0.28em; text-transform:uppercase;
+    color:var(--cobre); text-decoration:none;
+    cursor:pointer; transition:color 0.2s;
+  }
+  .ver-todo-link:hover { color:var(--arena); }
+  /* Carril de scroll horizontal con snap táctil */
+  .mini-carril {
+    display:flex; gap:1.2rem;
+    overflow-x:auto; scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    padding-bottom:0.4rem; scrollbar-width:none;
+  }
+  .mini-carril::-webkit-scrollbar { display:none; }
+  .mini-card {
+    flex:0 0 200px; scroll-snap-align:start;
+    background:#1c1108; border-radius:10px;
+    overflow:hidden; border:1px solid rgba(181,100,42,0.15);
+    cursor:pointer;
+    transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s;
+  }
+  .mini-card:hover { transform:translateY(-6px); box-shadow:0 18px 45px rgba(0,0,0,0.6); }
+  .mini-card img { width:100%; height:140px; object-fit:cover; object-position:center top; display:block; transition:transform 0.5s; }
+  .mini-card:hover img { transform:scale(1.06); }
+  .mini-card-info { padding:0.7rem 0.85rem 0.9rem; }
+  .mini-card-cat { font-family:var(--font-u); font-size:0.55rem; letter-spacing:0.25em; text-transform:uppercase; color:var(--cielo); margin-bottom:0.2rem; }
+  .mini-card-nombre { font-family:var(--font-d); font-size:0.85rem; color:var(--crema); margin-bottom:0.4rem; line-height:1.2; }
+  .mini-card-precio { font-family:var(--font-d); font-size:1rem; color:var(--arena); }
+
+  @keyframes entrar {
+    from { opacity:0; transform:translateY(28px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  /* ═══════════════════════════════════════════
+     ── PÁGINA 2: CATÁLOGO ──
+  ═══════════════════════════════════════════ */
+  .catalogo-banner {
+    height:280px; position:relative;
+    display:flex; align-items:flex-end;
+    padding-bottom:2.5rem;
+    overflow:hidden;
+  }
+  .catalogo-banner-bg {
+    position:absolute; inset:0;
+  }
+  .catalogo-banner-bg img { width:100%; height:100%; object-fit:cover; object-position:center 40%; display:block; }
+  .catalogo-banner-bg::after {
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(to right, rgba(14,10,6,0.92) 30%, rgba(14,10,6,0.4) 100%);
+  }
+  .catalogo-banner-texto { position:relative; z-index:1; padding:0 3rem; }
+  .breadcrumb { font-family:var(--font-u); font-size:0.65rem; letter-spacing:0.25em; text-transform:uppercase; color:rgba(245,237,216,0.4); margin-bottom:0.5rem; cursor:pointer; }
+  .breadcrumb span { color:var(--cobre); cursor:default; }
+  .catalogo-titulo { font-family:var(--font-d); font-size:clamp(1.8rem,4vw,3rem); color:var(--crema); }
+  .catalogo-titulo em { font-style:italic; color:var(--arena); font-size:0.7em; display:block; letter-spacing:0.1em; }
+
+  .catalogo-cuerpo { display:flex; gap:2rem; padding:3rem; max-width:1400px; margin:0 auto; }
+
+  /* Sidebar filtros */
+  .filtros {
+    flex:0 0 220px; position:sticky; top:80px;
+    height:fit-content; padding:1.5rem;
+    background:#150e08; border-radius:12px;
+    border:1px solid rgba(181,100,42,0.15);
+  }
+  .filtros-titulo { font-family:var(--font-u); font-size:0.65rem; letter-spacing:0.35em; text-transform:uppercase; color:var(--cobre); margin-bottom:1.2rem; padding-bottom:0.6rem; border-bottom:1px solid rgba(181,100,42,0.2); }
+  .filtro-grupo { margin-bottom:1.2rem; }
+  .filtro-grupo-titulo { font-family:var(--font-u); font-size:0.62rem; letter-spacing:0.25em; text-transform:uppercase; color:rgba(245,237,216,0.45); margin-bottom:0.6rem; }
+  .filtro-btn {
+    display:block; width:100%; text-align:left;
+    font-family:var(--font-u); font-size:0.78rem; letter-spacing:0.12em;
+    color:rgba(245,237,216,0.55);
+    background:none; border:none; padding:0.4rem 0.6rem;
+    border-radius:6px; cursor:pointer; transition:all 0.2s;
+  }
+  .filtro-btn:hover { color:var(--arena); background:rgba(181,100,42,0.1); }
+  .filtro-btn.activo { color:var(--arena); background:rgba(181,100,42,0.15); }
+
+  /* Grid de productos */
+  .productos-grid-wrap { flex:1; }
+  .productos-orden { display:flex; justify-content:flex-end; margin-bottom:1.5rem; }
+  .select-orden {
+    font-family:var(--font-u); font-size:0.75rem; letter-spacing:0.12em;
+    color:var(--polvo); background:#150e08;
+    border:1px solid rgba(181,100,42,0.2); padding:0.5rem 1rem;
+    border-radius:var(--r); cursor:pointer; outline:none;
+  }
+  /* CSS Grid auto-fill: crea columnas automáticas según el ancho */
+  .productos-grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap:1.5rem;
+  }
+  /* Tarjeta de producto completa */
+  .prod-card {
+    background:#1a0f08; border-radius:14px; overflow:hidden;
+    border:1px solid rgba(181,100,42,0.12); cursor:pointer;
+    transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), box-shadow 0.4s;
+    will-change:transform;
+  }
+  .prod-card:hover { transform:translateY(-10px); box-shadow:0 25px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(181,100,42,0.3); }
+  .prod-card-img-wrap { position:relative; padding-bottom:130%; overflow:hidden; }
+  .prod-card-img-wrap img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 20%; transition:transform 0.55s; }
+  .prod-card:hover .prod-card-img-wrap img { transform:scale(1.07); }
+  .prod-card-img-wrap::after { content:''; position:absolute; bottom:0; left:0; right:0; height:45%; background:linear-gradient(to top, rgba(26,15,8,0.88), transparent); z-index:1; pointer-events:none; }
+  .prod-badge { position:absolute; top:0.7rem; left:0.7rem; z-index:5; font-family:var(--font-u); font-size:0.58rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; padding:0.28rem 0.8rem; border-radius:var(--r); }
+  .badge-n { background:var(--cuero-m); color:var(--crema); }
+  .badge-o { background:#1e5c38; color:#9ed6b2; }
+  .badge-t { background:var(--rojo); color:#f5c4b5; }
+  .prod-fav { position:absolute; top:0.7rem; right:0.7rem; z-index:5; background:rgba(0,0,0,0.45); border:none; width:32px; height:32px; border-radius:50%; cursor:pointer; font-size:1rem; display:flex; align-items:center; justify-content:center; transition:background 0.2s; }
+  .prod-fav:hover { background:rgba(181,100,42,0.6); }
+  .prod-card-body { padding:1.1rem 1.3rem 1.4rem; }
+  .prod-cat { font-family:var(--font-u); font-size:0.56rem; letter-spacing:0.28em; text-transform:uppercase; color:var(--cielo); margin-bottom:0.2rem; }
+  .prod-nombre { font-family:var(--font-d); font-size:1.1rem; color:var(--crema); line-height:1.2; margin-bottom:0.6rem; }
+  .prod-precios { display:flex; align-items:baseline; gap:0.6rem; margin-bottom:1rem; }
+  .prod-precio { font-family:var(--font-d); font-size:1.3rem; color:var(--arena); }
+  .prod-precio-ant { font-size:0.82rem; color:rgba(245,237,216,0.28); text-decoration:line-through; }
+  .prod-btn-ver {
+    width:100%; font-family:var(--font-u); font-size:0.68rem;
+    font-weight:600; letter-spacing:0.2em; text-transform:uppercase;
+    color:var(--crema); background:rgba(30,58,82,0.3);
+    border:1px solid rgba(74,138,181,0.35); padding:0.75rem;
+    border-radius:var(--r); cursor:pointer; transition:all 0.25s;
+  }
+  .prod-btn-ver:hover { background:var(--cuero-m); border-color:var(--cuero-m); }
+
+  /* ═══════════════════════════════════════════
+     MODAL DE PRODUCTO
+     position:fixed cubre toda la pantalla.
+     backdrop-filter oscurece lo de atrás.
+  ═══════════════════════════════════════════ */
+  .modal-overlay {
+    display:none; position:fixed; inset:0; z-index:500;
+    background:rgba(0,0,0,0.82);
+    backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
+    justify-content:center; align-items:center; padding:1.5rem;
+  }
+  .modal-overlay.abierto { display:flex; animation:fadeIn 0.25s ease both; }
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+  .modal-caja {
+    background:#1a0f08; border-radius:18px; overflow:hidden;
+    max-width:780px; width:100%;
+    border:1px solid rgba(181,100,42,0.2);
+    box-shadow:0 40px 100px rgba(0,0,0,0.8);
+    display:flex; max-height:90vh;
+    animation: modalEntrar 0.35s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  @keyframes modalEntrar { from{transform:translateY(40px);opacity:0} to{transform:none;opacity:1} }
+  .modal-imagen { flex:0 0 340px; overflow:hidden; position:relative; }
+  .modal-imagen img { width:100%; height:100%; object-fit:cover; object-position:center top; display:block; }
+  .modal-contenido { flex:1; overflow-y:auto; padding:2rem; display:flex; flex-direction:column; gap:1rem; }
+  .modal-cerrar { position:absolute; top:1rem; right:1rem; z-index:10; background:rgba(0,0,0,0.5); border:none; color:var(--crema); width:36px; height:36px; border-radius:50%; cursor:pointer; font-size:1.2rem; display:flex; align-items:center; justify-content:center; transition:background 0.2s; }
+  .modal-cerrar:hover { background:var(--rojo); }
+  .modal-cat { font-family:var(--font-u); font-size:0.6rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--cielo); }
+  .modal-titulo { font-family:var(--font-d); font-size:1.8rem; color:var(--crema); line-height:1.1; }
+  .modal-desc { font-size:0.97rem; font-style:italic; color:rgba(245,237,216,0.68); line-height:1.75; }
+  .modal-precio-wrap { display:flex; align-items:baseline; gap:0.8rem; }
+  .modal-precio { font-family:var(--font-d); font-size:2rem; color:var(--arena); }
+  .modal-precio-ant { font-size:1rem; color:rgba(245,237,216,0.28); text-decoration:line-through; }
+  .modal-tallas { display:flex; gap:0.6rem; flex-wrap:wrap; }
+  .talla-btn { font-family:var(--font-u); font-size:0.72rem; font-weight:600; letter-spacing:0.1em; color:var(--polvo); background:transparent; border:1px solid rgba(181,100,42,0.3); padding:0.45rem 1rem; border-radius:var(--r); cursor:pointer; transition:all 0.2s; }
+  .talla-btn:hover, .talla-btn.activo { color:var(--negro); background:var(--arena); border-color:var(--arena); }
+  .modal-acciones { display:flex; gap:0.8rem; flex-wrap:wrap; margin-top:auto; padding-top:0.5rem; border-top:1px solid rgba(181,100,42,0.15); }
+  .btn-agregar-modal {
+    flex:1; font-family:var(--font-u); font-size:0.8rem;
+    font-weight:700; letter-spacing:0.22em; text-transform:uppercase;
+    color:var(--negro); background:linear-gradient(135deg,var(--cobre),var(--arena));
+    border:none; padding:1rem; border-radius:var(--r); cursor:pointer;
+    transition:transform 0.2s, box-shadow 0.2s;
+    box-shadow:0 6px 24px rgba(181,100,42,0.4);
+  }
+  .btn-agregar-modal:hover { transform:translateY(-2px); box-shadow:0 12px 36px rgba(181,100,42,0.55); }
+  .btn-fav-modal { font-size:1.3rem; background:none; border:1px solid rgba(181,100,42,0.3); width:50px; border-radius:var(--r); cursor:pointer; transition:background 0.2s; }
+  .btn-fav-modal:hover { background:rgba(181,100,42,0.2); }
+  .modal-talla-titulo { font-family:var(--font-u); font-size:0.62rem; letter-spacing:0.25em; text-transform:uppercase; color:rgba(245,237,216,0.4); }
+
+  /* ═══════════════════════════════════════════
+     ── PÁGINA 3: COMPRA & PAGO ──
+  ═══════════════════════════════════════════ */
+  .pagina-interior {
+    padding:5rem 3rem;
+    max-width:1200px; margin:0 auto;
+  }
+  .seccion-kicker { font-family:var(--font-u); font-size:0.65rem; letter-spacing:0.45em; text-transform:uppercase; color:var(--cobre); margin-bottom:0.8rem; display:flex; align-items:center; gap:0.7rem; }
+  .seccion-kicker::before, .seccion-kicker::after { content:''; display:block; width:24px; height:1px; background:var(--cobre); opacity:0.6; }
+  .seccion-titulo-grande { font-family:var(--font-d); font-size:clamp(1.8rem,4vw,3rem); color:var(--crema); margin-bottom:0.8rem; }
+  .seccion-titulo-grande em { font-style:italic; color:var(--arena); }
+  .seccion-desc { font-style:italic; color:rgba(245,237,216,0.55); max-width:56ch; line-height:1.8; margin-bottom:3.5rem; }
+
+  /* Grid de métodos de entrega */
+  .entrega-grid {
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(240px,1fr));
+    gap:1.5rem; margin-bottom:4rem;
+  }
+  .entrega-card {
+    background:#150e08; border-radius:14px; padding:1.8rem;
+    border:1px solid rgba(181,100,42,0.15);
+    display:flex; flex-direction:column; gap:1rem;
+    transition:border-color 0.25s, transform 0.25s;
+  }
+  .entrega-card:hover { border-color:rgba(181,100,42,0.5); transform:translateY(-4px); }
+  .entrega-icono { font-size:2.2rem; }
+  .entrega-nombre { font-family:var(--font-d); font-size:1.05rem; color:var(--trigo); }
+  .entrega-desc { font-size:0.92rem; font-style:italic; color:rgba(245,237,216,0.55); line-height:1.7; }
+  .entrega-tiempo { font-family:var(--font-u); font-size:0.62rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--cobre); }
+
+  /* Grid de métodos de pago */
+  .pago-grid {
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(180px,1fr));
+    gap:1.2rem;
+  }
+  .pago-card {
+    background:#150e08; border-radius:12px; padding:1.4rem;
+    border:1px solid rgba(181,100,42,0.12);
+    display:flex; flex-direction:column; align-items:center;
+    gap:0.7rem; text-align:center;
+    transition:border-color 0.25s, transform 0.25s;
+  }
+  .pago-card:hover { border-color:rgba(181,100,42,0.4); transform:translateY(-3px); }
+  .pago-icono { font-size:2rem; }
+  .pago-nombre { font-family:var(--font-d); font-size:0.9rem; color:var(--trigo); }
+  .pago-det { font-size:0.82rem; font-style:italic; color:rgba(245,237,216,0.45); }
+
+  /* ═══════════════════════════════════════════
+     ── PÁGINA 4: FAQ ──
+  ═══════════════════════════════════════════ */
+  /* Acordeón: cada item es un <details> nativo HTML5.
+     No necesita JavaScript: el navegador maneja
+     el abrir/cerrar con <summary> */
+  .faq-lista { max-width:780px; margin:0 auto; display:flex; flex-direction:column; gap:0.8rem; }
+  details.faq-item {
+    background:#150e08; border-radius:12px;
+    border:1px solid rgba(181,100,42,0.15);
+    overflow:hidden; transition:border-color 0.25s;
+  }
+  details.faq-item[open] { border-color:rgba(181,100,42,0.45); }
+  summary.faq-pregunta {
+    padding:1.3rem 1.6rem; cursor:pointer;
+    font-family:var(--font-d); font-size:1rem; color:var(--crema);
+    display:flex; justify-content:space-between; align-items:center;
+    list-style:none; /* Oculta el triángulo por defecto */
+    user-select:none;
+  }
+  summary.faq-pregunta::after { content:'＋'; color:var(--cobre); font-size:1.2rem; font-family:var(--font-u); transition:transform 0.3s; }
+  details[open] summary.faq-pregunta::after { content:'－'; transform:rotate(180deg); }
+  /* ::marker oculta el marcador por defecto en Firefox */
+  summary.faq-pregunta::-webkit-details-marker { display:none; }
+  .faq-respuesta { padding:0 1.6rem 1.3rem; font-style:italic; color:rgba(245,237,216,0.62); line-height:1.8; font-size:0.98rem; }
+  .faq-tag { display:inline-flex; margin-right:0.4rem; padding:0.2rem 0.7rem; border-radius:var(--r); font-family:var(--font-u); font-size:0.6rem; letter-spacing:0.15em; text-transform:uppercase; }
+  .faq-tag-envio { background:rgba(30,58,82,0.5); color:var(--cielo); }
+  .faq-tag-pago  { background:rgba(45,106,79,0.5); color:#7dd4a8; }
+  .faq-tag-prod  { background:rgba(74,32,16,0.7); color:var(--arena); }
+
+  /* ═══════════════════════════════════════════
+     CHATBOT
+     position:fixed: flota en toda la app.
+     z-index muy alto para estar siempre visible.
+  ═══════════════════════════════════════════ */
+  .chat-burbuja {
+    position:fixed; bottom:2rem; right:2rem; z-index:400;
+    width:58px; height:58px; border-radius:50%;
+    background:linear-gradient(135deg,var(--cobre),var(--arena));
+    border:none; cursor:pointer;
+    box-shadow:0 6px 28px rgba(181,100,42,0.55);
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.5rem; transition:transform 0.25s, box-shadow 0.25s;
+  }
+  .chat-burbuja:hover { transform:scale(1.1); box-shadow:0 12px 40px rgba(181,100,42,0.7); }
+  .chat-notif {
+    position:absolute; top:-4px; right:-4px;
+    background:var(--rojo); color:#fff;
+    width:18px; height:18px; border-radius:50%;
+    font-family:var(--font-u); font-size:0.6rem; font-weight:700;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .chat-panel {
+    display:none; position:fixed; bottom:5.5rem; right:2rem; z-index:400;
+    width:340px; max-height:520px;
+    background:#1a0f08; border-radius:18px;
+    border:1px solid rgba(181,100,42,0.25);
+    box-shadow:0 30px 80px rgba(0,0,0,0.75);
+    flex-direction:column; overflow:hidden;
+    animation:modalEntrar 0.35s cubic-bezier(0.16,1,0.3,1) both;
+  }
+  .chat-panel.abierto { display:flex; }
+  .chat-cabecera {
+    display:flex; align-items:center; gap:0.9rem;
+    padding:1rem 1.2rem;
+    background:linear-gradient(135deg, var(--cuero), #2a1508);
+    border-bottom:1px solid rgba(181,100,42,0.2);
+  }
+  .chat-avatar { font-size:1.6rem; }
+  .chat-nombre { font-family:var(--font-d); font-size:0.95rem; color:var(--trigo); }
+  .chat-estado { font-family:var(--font-u); font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:rgba(181,100,42,0.7); }
+  .chat-cerrar { margin-left:auto; background:none; border:none; color:rgba(245,237,216,0.4); cursor:pointer; font-size:1.1rem; transition:color 0.2s; }
+  .chat-cerrar:hover { color:var(--crema); }
+  /* Área de mensajes */
+  .chat-mensajes { flex:1; overflow-y:auto; padding:1rem; display:flex; flex-direction:column; gap:0.8rem; scrollbar-width:thin; scrollbar-color:var(--cuero) transparent; }
+  .chat-mensajes::-webkit-scrollbar { width:3px; }
+  .chat-mensajes::-webkit-scrollbar-thumb { background:var(--cuero); border-radius:2px; }
+  /* Burbujas de mensajes */
+  .chat-msg {
+    max-width:85%; padding:0.75rem 1rem;
+    border-radius:14px; font-size:0.88rem; line-height:1.65;
+    animation: entrar 0.35s ease both;
+  }
+  .chat-msg-bot { background:#221508; border:1px solid rgba(181,100,42,0.2); color:var(--crema); align-self:flex-start; border-bottom-left-radius:4px; }
+  .chat-msg-bot strong { color:var(--arena); }
+  .chat-msg-user { background:linear-gradient(135deg, var(--cuero), var(--cuero-m)); color:var(--crema); align-self:flex-end; border-bottom-right-radius:4px; }
+  /* Chips de sugerencias rápidas */
+  .chat-chips { display:flex; flex-wrap:wrap; gap:0.5rem; padding:0.5rem 1rem 0; }
+  .chip {
+    font-family:var(--font-u); font-size:0.7rem; letter-spacing:0.1em;
+    color:var(--arena); background:transparent;
+    border:1px solid rgba(181,100,42,0.4); padding:0.4rem 0.9rem;
+    border-radius:var(--r); cursor:pointer; transition:all 0.2s;
+  }
+  .chip:hover { background:rgba(181,100,42,0.2); color:var(--trigo); }
+  /* Input de mensaje */
+  .chat-input-wrap {
+    display:flex; gap:0.6rem; padding:0.8rem 1rem;
+    border-top:1px solid rgba(181,100,42,0.15);
+  }
+  .chat-input {
+    flex:1; background:#0e0a06;
+    border:1px solid rgba(181,100,42,0.2);
+    color:var(--crema); font-family:var(--font-b); font-size:0.88rem;
+    padding:0.65rem 1rem; border-radius:var(--r); outline:none;
+    transition:border-color 0.2s;
+  }
+  .chat-input:focus { border-color:rgba(181,100,42,0.55); }
+  .chat-input::placeholder { color:rgba(245,237,216,0.3); }
+  .chat-send {
+    background:linear-gradient(135deg,var(--cobre),var(--arena));
+    border:none; color:var(--negro); width:38px; height:38px;
+    border-radius:50%; cursor:pointer; font-size:1rem;
+    display:flex; align-items:center; justify-content:center;
+    transition:transform 0.2s;
+  }
+  .chat-send:hover { transform:scale(1.1); }
+  /* Indicador de escritura */
+  .chat-typing { display:none; align-self:flex-start; padding:0.7rem 1rem; background:#221508; border:1px solid rgba(181,100,42,0.2); border-radius:14px; border-bottom-left-radius:4px; }
+  .chat-typing span { display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--cobre); animation:typingDot 1.2s infinite; }
+  .chat-typing span:nth-child(2) { animation-delay:0.2s; }
+  .chat-typing span:nth-child(3) { animation-delay:0.4s; }
+  @keyframes typingDot { 0%,60%,100%{transform:none;opacity:0.4} 30%{transform:translateY(-5px);opacity:1} }
+
+  /* ═══════════════════════════════════════════
+     FOOTER
+  ═══════════════════════════════════════════ */
+  .footer {
+    background:#0a0603;
+    border-top:1px solid rgba(181,100,42,0.12);
+    padding:4rem 3rem 2.5rem;
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(170px,1fr));
+    gap:2.5rem;
+  }
+  .footer-logo { font-family:var(--font-d); font-size:1.3rem; color:var(--trigo); margin-bottom:0.7rem; }
+  .footer-desc { font-style:italic; font-size:0.88rem; color:rgba(245,237,216,0.35); line-height:1.8; }
+  .footer-col-t { font-family:var(--font-u); font-size:0.6rem; letter-spacing:0.4em; text-transform:uppercase; color:var(--cobre); margin-bottom:1rem; }
+  .footer-links { list-style:none; display:flex; flex-direction:column; gap:0.55rem; }
+  .footer-links a { font-size:0.88rem; color:rgba(245,237,216,0.35); text-decoration:none; transition:color 0.2s; cursor:pointer; }
+  .footer-links a:hover { color:var(--trigo); }
+  .footer-copy { grid-column:1/-1; text-align:center; font-family:var(--font-u); font-size:0.58rem; letter-spacing:0.25em; text-transform:uppercase; color:rgba(181,100,42,0.2); padding-top:1.8rem; border-top:1px solid rgba(181,100,42,0.08); }
+
+  /* ═══════════════════════════════════════════
+     RESPONSIVE
+  ═══════════════════════════════════════════ */
+  @media (max-width:1024px) {
+    .navbar-links { display:none; }
+    .navbar { padding:0.9rem 1.8rem; }
+    .catalogo-cuerpo { flex-direction:column; padding:2rem 1.5rem; }
+    .filtros { position:static; flex-direction:row; flex-wrap:wrap; gap:0.8rem; }
+    .filtros { display:flex; }
+    .filtro-grupo { margin-bottom:0; }
+    .pagina-interior { padding:3.5rem 1.8rem; }
+  }
+  @media (max-width:768px) {
+    .hero-contenido { padding:0 1.5rem; }
+    .hero-productos { padding:1.5rem 1.5rem 2.5rem; }
+    .modal-caja { flex-direction:column; max-height:92vh; }
+    .modal-imagen { flex:0 0 200px; }
+    .chat-panel { width:calc(100vw - 2rem); right:1rem; bottom:5rem; }
+    .footer { padding:3rem 1.5rem 2rem; }
+  }
+  @media (max-width:480px) {
+    .navbar { padding:0.85rem 1.1rem; }
+    .navbar-carrito { padding:0.55rem 1.2rem; font-size:0.7rem; }
+    .hero-botones { flex-direction:column; align-items:flex-start; }
+    .btn-principal, .btn-ghost { width:100%; justify-content:center; }
+    .catalogo-banner { height:200px; }
+    .catalogo-banner-texto { padding:0 1.2rem; }
+    .pagina-interior { padding:2.5rem 1.2rem; }
+  }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════
+     NAVBAR
+════════════════════════════ -->
+<nav class="navbar">
+  <div class="navbar-logo" onclick="ir('inicio')">
+    El <em>Rancho</em>
+  </div>
+  <ul class="navbar-links">
+    <li><a href="#" onclick="ir('inicio');return false;"    id="nl-inicio"  class="activo">Inicio</a></li>
+    <li><a href="#" onclick="ir('catalogo');return false;"  id="nl-catalogo">Catálogo</a></li>
+    <li><a href="#" onclick="ir('compra');return false;"    id="nl-compra">Cómo comprar</a></li>
+    <li><a href="#" onclick="ir('faq');return false;"       id="nl-faq">FAQ</a></li>
+  </ul>
+  <button class="navbar-carrito" onclick="ir('catalogo')">
+    🛒 &nbsp;Carrito
+    <span class="carrito-badge" id="carritoCount">0</span>
+  </button>
+</nav>
+
+
+<!-- ════════════════════════════
+     PÁGINA 1 — INICIO / HERO
+════════════════════════════ -->
+<div class="pagina pagina--activa" id="pag-inicio">
+
+  <section class="hero">
+    <!-- Fondo fotográfico -->
+    <div class="hero-bg" aria-hidden="true">
+      <img src="https://images.unsplash.com/photo-1605812860427-4024433a70fd?w=1800&q=85" alt="Botines vaqueros de cuero"/>
+    </div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="hero-grain"   aria-hidden="true"></div>
+
+    <!-- Contenido central -->
+    <div class="hero-contenido">
+      <p class="hero-sello">Colección Otoño 2025</p>
+      <h1 class="hero-titulo">
+        Viste el alma
+        <span class="hero-titulo-sub">del vaquero</span>
+      </h1>
+      <div class="hero-linea"></div>
+      <p class="hero-parrafo">
+        Mezclilla curtida al sol, cuero trabajado a mano y cortes
+        que respetan la libertad del rancho. Hecha para quienes viven la tierra.
+      </p>
+      <div class="hero-botones">
+        <!-- Al presionar "Saber más" navega al catálogo -->
+        <button class="btn-principal" onclick="ir('catalogo')">
+          ✦ &nbsp;Saber más
+        </button>
+        <button class="btn-ghost" onclick="ir('compra')">
+          ¿Cómo comprar? →
+        </button>
+      </div>
+    </div>
+
+    <!-- Productos destacados (faja inferior) -->
+    <div class="hero-productos">
+      <div class="hero-productos-head">
+        <h2 class="hero-productos-titulo">Lo más vendido</h2>
+        <a class="ver-todo-link" onclick="ir('catalogo')">Ver catálogo →</a>
+      </div>
+      <div class="mini-carril" id="miniCarril">
+        <!-- Se rellena con JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer dentro de inicio -->
+  <footer class="footer">
+    <div>
+      <div class="footer-logo">El Rancho</div>
+      <p class="footer-desc">Ropa vaquera auténtica para quienes viven la tierra y lo llevan en la piel.</p>
+    </div>
+    <div>
+      <p class="footer-col-t">Tienda</p>
+      <ul class="footer-links">
+        <li><a onclick="ir('catalogo')">Catálogo</a></li>
+        <li><a onclick="ir('compra')">Cómo comprar</a></li>
+        <li><a onclick="ir('faq')">Preguntas frecuentes</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-col-t">Contacto</p>
+      <ul class="footer-links">
+        <li><a href="#">WhatsApp</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Facebook</a></li>
+      </ul>
+    </div>
+    <p class="footer-copy">© 2025 El Rancho · Ropa Vaquera Auténtica · Todos los derechos reservados</p>
+  </footer>
+</div>
+
+
+<!-- ════════════════════════════
+     PÁGINA 2 — CATÁLOGO
+════════════════════════════ -->
+<div class="pagina" id="pag-catalogo">
+
+  <div class="catalogo-banner">
+    <div class="catalogo-banner-bg">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1400&q=80" alt="Ropa vaquera"/>
+    </div>
+    <div class="catalogo-banner-texto">
+      <p class="breadcrumb" onclick="ir('inicio')">Inicio <span>/ Catálogo</span></p>
+      <h2 class="catalogo-titulo">Catálogo <em>completo</em></h2>
+    </div>
+  </div>
+
+  <div class="catalogo-cuerpo">
+
+    <!-- Sidebar filtros -->
+    <aside class="filtros">
+      <p class="filtros-titulo">Filtrar por</p>
+      <div class="filtro-grupo">
+        <p class="filtro-grupo-titulo">Categoría</p>
+        <button class="filtro-btn activo" onclick="filtrar(this,'cat','todos')">Todos</button>
+        <button class="filtro-btn" onclick="filtrar(this,'cat','hombre')">Hombre</button>
+        <button class="filtro-btn" onclick="filtrar(this,'cat','mujer')">Mujer</button>
+        <button class="filtro-btn" onclick="filtrar(this,'cat','unisex')">Unisex</button>
+      </div>
+      <div class="filtro-grupo">
+        <p class="filtro-grupo-titulo">Prenda</p>
+        <button class="filtro-btn" onclick="filtrar(this,'prenda','pantalon')">Pantalón</button>
+        <button class="filtro-btn" onclick="filtrar(this,'prenda','camisa')">Camisa</button>
+        <button class="filtro-btn" onclick="filtrar(this,'prenda','botin')">Botín</button>
+      </div>
+      <div class="filtro-grupo">
+        <p class="filtro-grupo-titulo">Estado</p>
+        <button class="filtro-btn" onclick="filtrar(this,'estado','nuevo')">Nuevo</button>
+        <button class="filtro-btn" onclick="filtrar(this,'estado','oferta')">En oferta</button>
+      </div>
+    </aside>
+
+    <!-- Grid de productos -->
+    <div class="productos-grid-wrap">
+      <div class="productos-orden">
+        <select class="select-orden" onchange="ordenar(this)">
+          <option value="default">Destacados primero</option>
+          <option value="precio-asc">Precio: menor a mayor</option>
+          <option value="precio-desc">Precio: mayor a menor</option>
+        </select>
+      </div>
+      <div class="productos-grid" id="catalogoGrid">
+        <!-- Se rellena con JS -->
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════
+     PÁGINA 3 — CÓMO COMPRAR & PAGAR
+════════════════════════════ -->
+<div class="pagina" id="pag-compra">
+  <div class="pagina-interior">
+
+    <div style="text-align:center; margin-bottom:3rem;">
+      <p class="seccion-kicker">Proceso de compra</p>
+      <h2 class="seccion-titulo-grande">¿Cómo <em>adquirir</em> tu prenda?</h2>
+      <p class="seccion-desc" style="margin:0 auto;">Ofrecemos múltiples formas de entrega para que tu prenda llegue a tus manos donde estés.</p>
+    </div>
+
+    <!-- Métodos de entrega -->
+    <p class="seccion-kicker" style="margin-bottom:1.2rem;">🚚 Formas de entrega</p>
+    <div class="entrega-grid">
+      <div class="entrega-card">
+        <div class="entrega-icono">🏪</div>
+        <div class="entrega-nombre">Visita el Local</div>
+        <div class="entrega-desc">Acércate a nuestra tienda y pruébate las prendas antes de llevártelas. Atención personalizada.</div>
+        <div class="entrega-tiempo">Lun–Sáb · 10am–8pm</div>
+      </div>
+      <div class="entrega-card">
+        <div class="entrega-icono">🛵</div>
+        <div class="entrega-nombre">Delivery Express</div>
+        <div class="entrega-desc">Enviamos tu pedido a domicilio mediante servicio tipo Uber o mensajería local el mismo día.</div>
+        <div class="entrega-tiempo">Entrega en 2–4 horas</div>
+      </div>
+      <div class="entrega-card">
+        <div class="entrega-icono">📦</div>
+        <div class="entrega-nombre">Envío Nacional</div>
+        <div class="entrega-desc">Empacamos con cuidado y enviamos a cualquier punto del país por paquetería certificada.</div>
+        <div class="entrega-tiempo">3–7 días hábiles</div>
+      </div>
+      <div class="entrega-card">
+        <div class="entrega-icono">💻</div>
+        <div class="entrega-nombre">Compra en Línea</div>
+        <div class="entrega-desc">Selecciona tus productos desde el catálogo, paga en línea y recibe en casa sin moverte.</div>
+        <div class="entrega-tiempo">24/7 disponible</div>
+      </div>
+    </div>
+
+    <!-- Métodos de pago -->
+    <p class="seccion-kicker" style="margin-bottom:1.2rem;">💳 Formas de pago</p>
+    <div class="pago-grid">
+      <div class="pago-card">
+        <div class="pago-icono">💵</div>
+        <div class="pago-nombre">Efectivo</div>
+        <div class="pago-det">En tienda o contra entrega</div>
+      </div>
+      <div class="pago-card">
+        <div class="pago-icono">💳</div>
+        <div class="pago-nombre">Tarjeta</div>
+        <div class="pago-det">Crédito y débito Visa / MC</div>
+      </div>
+      <div class="pago-card">
+        <div class="pago-icono">📲</div>
+        <div class="pago-nombre">Transferencia</div>
+        <div class="pago-det">SPEI / Depósito bancario</div>
+      </div>
+      <div class="pago-card">
+        <div class="pago-icono">🅿️</div>
+        <div class="pago-nombre">PayPal</div>
+        <div class="pago-det">Pago seguro en línea</div>
+      </div>
+      <div class="pago-card">
+        <div class="pago-icono">📱</div>
+        <div class="pago-nombre">Mercado Pago</div>
+        <div class="pago-det">Link de pago + QR</div>
+      </div>
+      <div class="pago-card">
+        <div class="pago-icono">🏪</div>
+        <div class="pago-nombre">Oxxo Pay</div>
+        <div class="pago-det">Referencia en tienda</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ════════════════════════════
+     PÁGINA 4 — FAQ
+════════════════════════════ -->
+<div class="pagina" id="pag-faq">
+  <div class="pagina-interior">
+    <div style="text-align:center; margin-bottom:3rem;">
+      <p class="seccion-kicker">Ayuda</p>
+      <h2 class="seccion-titulo-grande">Preguntas <em>frecuentes</em></h2>
+      <p class="seccion-desc" style="margin:0 auto;">Todo lo que necesitas saber antes de hacer tu pedido.</p>
+    </div>
+
+    <div class="faq-lista">
+
+      <details class="faq-item">
+        <summary class="faq-pregunta">¿Cómo sé qué talla es la correcta para mí?</summary>
+        <div class="faq-respuesta">
+          <span class="faq-tag faq-tag-prod">Producto</span>
+          Cada prenda incluye una guía de tallas con medidas en centímetros. Te recomendamos medir tu cintura, cadera y largo de pierna antes de elegir. Si estás entre dos tallas, generalmente es mejor optar por la mayor. También puedes escribirnos al chat y con gusto te asesoramos.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-pregunta">¿Cuánto tarda en llegar mi pedido?</summary>
+        <div class="faq-respuesta">
+          <span class="faq-tag faq-tag-envio">Envío</span>
+          Depende del método de entrega: <strong>delivery express</strong> tarda entre 2 y 4 horas en zona local. Los envíos nacionales por paquetería certificada demoran de 3 a 7 días hábiles. Recibirás un número de rastreo por WhatsApp al confirmar tu pedido.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-pregunta">¿Aceptan devoluciones o cambios?</summary>
+        <div class="faq-respuesta">
+          <span class="faq-tag faq-tag-prod">Producto</span>
+          Sí. Tienes <strong>15 días naturales</strong> desde que recibes tu pedido para solicitar un cambio o devolución, siempre que la prenda esté sin usar, con etiquetas y en su empaque original. El cambio de talla no tiene costo adicional dentro del mismo modelo.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-pregunta">¿Es seguro pagar en línea?</summary>
+        <div class="faq-respuesta">
+          <span class="faq-tag faq-tag-pago">Pago</span>
+          Todos nuestros pagos en línea se procesan a través de pasarelas certificadas (PayPal, Mercado Pago) con encriptación SSL. No almacenamos datos de tu tarjeta. También puedes pagar con Oxxo Pay si prefieres no usar datos bancarios en internet.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-pregunta">¿Hacen envíos fuera del país?</summary>
+        <div class="faq-respuesta">
+          <span class="faq-tag faq-tag-envio">Envío</span>
+          Por el momento solo realizamos envíos dentro de México. Si te encuentras en el extranjero, puedes coordinar con nosotros el uso de un servicio de paquetería internacional a tu elección. Escríbenos por WhatsApp para cotizar.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-pregunta">¿Las prendas son de buena calidad?</summary>
+        <div class="faq-respuesta">
+          <span class="faq-tag faq-tag-prod">Producto</span>
+          Trabajamos exclusivamente con proveedores de mezclilla <strong>100% algodón de alta densidad</strong> y cuero curtido artesanalmente. Cada prenda pasa por un control de calidad antes de salir. Si por algún defecto de fabricación presenta problemas en los primeros 30 días, lo reponemos sin costo.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-pregunta">¿Cómo puedo rastrear mi pedido?</summary>
+        <div class="faq-respuesta">
+          <span class="faq-tag faq-tag-envio">Envío</span>
+          Una vez que despachamos tu pedido te enviamos por WhatsApp el número de guía y el enlace de rastreo de la paquetería. También puedes preguntarnos directamente por el chat de esta página o por nuestras redes sociales.
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-pregunta">¿Puedo apartar una prenda?</summary>
+        <div class="faq-respuesta">
+          <span class="faq-tag faq-tag-pago">Pago</span>
+          Sí. Con un anticipo del <strong>50%</strong> reservamos la prenda por hasta 7 días naturales. Puedes liquidar el saldo restante en tienda, por transferencia o en línea. Pasado ese plazo, si no se liquida, la prenda regresa al inventario.
+        </div>
+      </details>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════
+     MODAL DE PRODUCTO
+════════════════════════════ -->
+<div class="modal-overlay" id="modalProducto" onclick="cerrarModal(event)">
+  <div class="modal-caja" id="modalCaja">
+    <button class="modal-cerrar" onclick="cerrarModal()">✕</button>
+    <div class="modal-imagen" id="modalImagen"></div>
+    <div class="modal-contenido" id="modalContenido"></div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════
+     CHATBOT
+════════════════════════════ -->
+<button class="chat-burbuja" onclick="toggleChat()" title="Asistente de compras">
+  🤠
+  <span class="chat-notif">1</span>
+</button>
+
+<div class="chat-panel" id="chatPanel">
+  <div class="chat-cabecera">
+    <div class="chat-avatar">🤠</div>
+    <div>
+      <div class="chat-nombre">Vaquero Asistente</div>
+      <div class="chat-estado">● En línea · responde al instante</div>
+    </div>
+    <button class="chat-cerrar" onclick="toggleChat()">✕</button>
+  </div>
+
+  <div class="chat-mensajes" id="chatMensajes">
+    <!-- Mensajes generados por JS -->
+  </div>
+
+  <!-- Chips de respuesta rápida -->
+  <div class="chat-chips" id="chatChips">
+    <button class="chip" onclick="chipClick('Ver pantalones')">👖 Pantalones</button>
+    <button class="chip" onclick="chipClick('Ver camisas')">👕 Camisas</button>
+    <button class="chip" onclick="chipClick('Ver botines')">🥾 Botines</button>
+    <button class="chip" onclick="chipClick('¿Cómo pago?')">💳 Pagos</button>
+    <button class="chip" onclick="chipClick('Guía de tallas')">📏 Tallas</button>
+  </div>
+
+  <div class="chat-input-wrap">
+    <input
+      type="text" class="chat-input" id="chatInput"
+      placeholder="Escribe tu pregunta…"
+      onkeydown="if(event.key==='Enter')enviarMensaje()"
+    />
+    <button class="chat-send" onclick="enviarMensaje()">➤</button>
+  </div>
+</div>
+
+
+<script>
+/* ═══════════════════════════════════════════════════
+   BASE DE DATOS DE PRODUCTOS
+   Cada objeto representa un producto de la tienda.
+═══════════════════════════════════════════════════ */
+const PRODUCTOS = [
+  { id:1, nombre:"Jeans Slim Vaquero",     cat:"hombre", prenda:"pantalon", estado:"nuevo",  precio:849,  precioAnt:1100,
+    img:"https://images.unsplash.com/photo-1537832816519-689ad163239e?w=600&q=80",
+    desc:"Corte slim de mezclilla 100% algodón, con costuras vaqueras en contraste y botones de metal. Resistente y cómodo para el trabajo diario.", tallas:["28","30","32","34","36"] },
+
+  { id:2, nombre:"Camisa Western Cuadros",  cat:"hombre", prenda:"camisa",   estado:"oferta", precio:599,  precioAnt:850,
+    img:"https://images.unsplash.com/photo-1576672843344-f01907a9d40c?w=600&q=80",
+    desc:"Camisa western de cuadros en franela con broches de presión nacarados, dos bolsillos frontales y bordado en los hombros. Estilo rodeo auténtico.", tallas:["S","M","L","XL","XXL"] },
+
+  { id:3, nombre:"Botín Rodeo Café",        cat:"unisex", prenda:"botin",    estado:"nuevo",  precio:1490, precioAnt:1900,
+    img:"https://images.unsplash.com/photo-1605812860427-4024433a70fd?w=600&q=80",
+    desc:"Botín de cuero genuino curtido a mano, puntera fina estilo cowboy, suela de cuero y tacón de 4 cm. Disponible en café oscuro y negro.", tallas:["24","25","26","27","28","29"] },
+
+  { id:4, nombre:"Pantalón Bootcut Mujer",  cat:"mujer",  prenda:"pantalon", estado:"",       precio:779,  precioAnt:null,
+    img:"https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=600&q=80",
+    desc:"Pantalón bootcut de mezclilla elástica para mujer, diseñado para realzar la silueta y lucir perfecto con botines. Cierre con botón dorado.", tallas:["24","26","28","30","32"] },
+
+  { id:5, nombre:"Camisa Denim Chambray",   cat:"hombre", prenda:"camisa",   estado:"top",    precio:650,  precioAnt:900,
+    img:"https://images.unsplash.com/photo-1608667508764-33cf0726b13a?w=600&q=80",
+    desc:"Camisa de mezclilla chambray ligera con doble bolsillo frontal y manga larga. Perfecta para el calor del rancho sin perder el estilo.", tallas:["S","M","L","XL","XXL"] },
+
+  { id:6, nombre:"Botín Negro Puntera Fina",cat:"unisex", prenda:"botin",    estado:"oferta", precio:1290, precioAnt:1700,
+    img:"https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=600&q=80",
+    desc:"Botín negro de punta fina con incrustaciones bordadas en el cañón. Cuero genuino con forro interior de tela suave. Cierre lateral con cremallera.", tallas:["24","25","26","27","28"] },
+
+  { id:7, nombre:"Jeans Skinny Mujer",      cat:"mujer",  prenda:"pantalon", estado:"nuevo",  precio:860,  precioAnt:null,
+    img:"https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600&q=80",
+    desc:"Skinny de tiro alto en mezclilla elástica con 3% spandex. Detalles de desgaste natural en rodillas y muslos. Combina ideal con botines.", tallas:["24","26","28","30"] },
+
+  { id:8, nombre:"Camisa Franela Mujer",    cat:"mujer",  prenda:"camisa",   estado:"nuevo",  precio:520,  precioAnt:null,
+    img:"https://images.unsplash.com/photo-1485462537746-965f33f7f6a7?w=600&q=80",
+    desc:"Camisa de franela suave en tonos cálidos con botones nacarados. Corte relajado para mujer, ideal para combinar con jeans y botines.", tallas:["XS","S","M","L"] },
+
+  { id:9, nombre:"Jeans Relaxed Stonewash", cat:"hombre", prenda:"pantalon", estado:"",       precio:920,  precioAnt:null,
+    img:"https://images.unsplash.com/photo-1617137968427-85924c800a22?w=600&q=80",
+    desc:"Corte relaxed con espacio amplio en muslos y caderas. Mezclilla stonewash de 12oz con rotos estratégicos. El favorito para el rancho o la ciudad.", tallas:["30","32","34","36","38"] },
+
+  { id:10,nombre:"Botín Caballero Tobacco", cat:"hombre", prenda:"botin",    estado:"oferta", precio:1650, precioAnt:2100,
+    img:"https://images.unsplash.com/photo-1461938337379-4b5b07ce0f5e?w=600&q=80",
+    desc:"Botín de trabajo en cuero tobacco con puntera cuadrada reforzada, suela de goma antiderrapante y tacón de bloque. Diseñado para durar décadas.", tallas:["25","26","27","28","29","30"] },
+
+  { id:11,nombre:"Camisa Franela Cuadros",  cat:"hombre", prenda:"camisa",   estado:"nuevo",  precio:675,  precioAnt:null,
+    img:"https://images.unsplash.com/photo-1559598467-f8b76c8155d0?w=600&q=80",
+    desc:"Camisa de franela en cuadros tierra y ocre. Bolsillos dobles con cierre snap. Tejido grueso que abriga sin restar movilidad al jinete.", tallas:["S","M","L","XL","XXL"] },
+
+  { id:12,nombre:"Botín Dama Bordado",      cat:"mujer",  prenda:"botin",    estado:"nuevo",  precio:1380, precioAnt:1800,
+    img:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600&q=80",
+    desc:"Botín de dama con cañón alto bordado a mano en hilo dorado y turquesa. Cuero suave, puntera fina y tacón de aguja de 5 cm. Elegancia vaquera.", tallas:["22","23","24","25","26"] },
+];
+
+/* ─── ESTADO DE LA APP ─── */
+let filtroActivo = { cat:'todos', prenda:null, estado:null };
+let carrito = [];
+
+/* ─── NAVEGACIÓN ENTRE PÁGINAS ─── */
+function ir(pagina) {
+  /* Oculta todas las páginas */
+  document.querySelectorAll('.pagina').forEach(p => p.classList.remove('pagina--activa'));
+  /* Muestra la página seleccionada */
+  document.getElementById('pag-' + pagina).classList.add('pagina--activa');
+  /* Actualiza clases activo en navbar */
+  document.querySelectorAll('.navbar-links a').forEach(a => a.classList.remove('activo'));
+  const link = document.getElementById('nl-' + pagina);
+  if (link) link.classList.add('activo');
+  /* Sube al tope de la página */
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+/* ─── RENDER MINI CARRIL (hero) ─── */
+function renderMiniCarril() {
+  const cont = document.getElementById('miniCarril');
+  const seleccion = PRODUCTOS.slice(0, 6);
+  cont.innerHTML = seleccion.map(p => `
+    <div class="mini-card" onclick="abrirModal(${p.id})">
+      <img src="${p.img}" alt="${p.nombre}" loading="lazy" style="object-position:${p.prenda==='botin'?'center center':'center 15%'}"/>
+      <div class="mini-card-info">
+        <p class="mini-card-cat">${p.cat} · ${p.prenda}</p>
+        <p class="mini-card-nombre">${p.nombre}</p>
+        <p class="mini-card-precio">$${p.precio.toLocaleString()}</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ─── RENDER CATÁLOGO ─── */
+function renderCatalogo(lista) {
+  const grid = document.getElementById('catalogoGrid');
+  if (!lista.length) {
+    grid.innerHTML = '<p style="color:var(--polvo);font-style:italic;grid-column:1/-1;text-align:center;padding:3rem">No hay productos con ese filtro.</p>';
+    return;
+  }
+  grid.innerHTML = lista.map(p => `
+    <div class="prod-card"
+         data-cat="${p.cat}" data-prenda="${p.prenda}" data-estado="${p.estado}">
+      <div class="prod-card-img-wrap">
+        <img src="${p.img}" alt="${p.nombre}" loading="lazy"/>
+        ${p.estado === 'nuevo'  ? '<span class="prod-badge badge-n">Nuevo</span>' : ''}
+        ${p.estado === 'oferta' ? '<span class="prod-badge badge-o">Oferta</span>' : ''}
+        ${p.estado === 'top'    ? '<span class="prod-badge badge-t">Top</span>' : ''}
+        <button class="prod-fav" onclick="event.stopPropagation(); this.textContent = this.textContent==='♡'?'♥':'♡'" title="Favorito">♡</button>
+      </div>
+      <div class="prod-card-body">
+        <p class="prod-cat">${p.cat} · ${p.prenda}</p>
+        <h3 class="prod-nombre">${p.nombre}</h3>
+        <div class="prod-precios">
+          <span class="prod-precio">$${p.precio.toLocaleString()}</span>
+          ${p.precioAnt ? `<span class="prod-precio-ant">$${p.precioAnt.toLocaleString()}</span>` : ''}
+        </div>
+        <button class="prod-btn-ver" onclick="abrirModal(${p.id})">Ver detalles →</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ─── FILTROS ─── */
+function filtrar(btn, tipo, valor) {
+  /* Actualiza estado de filtro */
+  if (tipo === 'cat') { filtroActivo.cat = valor; filtroActivo.prenda = null; filtroActivo.estado = null; }
+  else if (tipo === 'prenda') { filtroActivo.prenda = valor; filtroActivo.cat = 'todos'; filtroActivo.estado = null; }
+  else if (tipo === 'estado') { filtroActivo.estado = valor; filtroActivo.cat = 'todos'; filtroActivo.prenda = null; }
+
+  /* Quita activo de todos los botones del mismo grupo */
+  btn.closest('.filtro-grupo').querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('activo'));
+  btn.classList.add('activo');
+
+  aplicarFiltros();
+}
+
+function aplicarFiltros() {
+  let lista = [...PRODUCTOS];
+  if (filtroActivo.cat && filtroActivo.cat !== 'todos') lista = lista.filter(p => p.cat === filtroActivo.cat);
+  if (filtroActivo.prenda) lista = lista.filter(p => p.prenda === filtroActivo.prenda);
+  if (filtroActivo.estado) lista = lista.filter(p => p.estado === filtroActivo.estado);
+  renderCatalogo(lista);
+}
+
+function ordenar(select) {
+  let lista = [...PRODUCTOS];
+  if (select.value === 'precio-asc')  lista.sort((a,b) => a.precio - b.precio);
+  if (select.value === 'precio-desc') lista.sort((a,b) => b.precio - a.precio);
+  renderCatalogo(lista);
+}
+
+/* ─── MODAL ─── */
+function abrirModal(id) {
+  const p = PRODUCTOS.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('modalImagen').innerHTML =
+    `<img src="${p.img}" alt="${p.nombre}" style="object-fit:cover;object-position:${p.prenda==='botin'?'center center':'center 15%'}"/>`;
+  document.getElementById('modalContenido').innerHTML = `
+    <p class="modal-cat">${p.cat} · ${p.prenda}</p>
+    <h2 class="modal-titulo">${p.nombre}</h2>
+    <p class="modal-desc">${p.desc}</p>
+    <div class="modal-precio-wrap">
+      <span class="modal-precio">$${p.precio.toLocaleString()}</span>
+      ${p.precioAnt ? `<span class="modal-precio-ant">$${p.precioAnt.toLocaleString()}</span>` : ''}
+    </div>
+    <p class="modal-talla-titulo">Elige tu talla</p>
+    <div class="modal-tallas">
+      ${p.tallas.map(t => `<button class="talla-btn" onclick="elegirTalla(this)">${t}</button>`).join('')}
+    </div>
+    <div class="modal-acciones">
+      <button class="btn-agregar-modal" onclick="agregarCarrito(${p.id})">🛒 &nbsp;Agregar al carrito</button>
+      <button class="btn-fav-modal" onclick="this.textContent=this.textContent==='♡'?'♥':'♡'" title="Favorito">♡</button>
+    </div>
+  `;
+  document.getElementById('modalProducto').classList.add('abierto');
+  document.body.style.overflow = 'hidden';
+}
+
+function cerrarModal(e) {
+  if (e && e.target !== document.getElementById('modalProducto')) return;
+  document.getElementById('modalProducto').classList.remove('abierto');
+  document.body.style.overflow = '';
+}
+
+function elegirTalla(btn) {
+  btn.closest('.modal-tallas').querySelectorAll('.talla-btn').forEach(b => b.classList.remove('activo'));
+  btn.classList.add('activo');
+}
+
+/* ─── CARRITO ─── */
+function agregarCarrito(id) {
+  carrito.push(id);
+  const badge = document.getElementById('carritoCount');
+  badge.textContent = carrito.length;
+  badge.style.display = 'flex';
+  document.getElementById('modalProducto').classList.remove('abierto');
+  document.body.style.overflow = '';
+  mostrarToast('¡Producto agregado al carrito! 🛒');
+}
+
+function mostrarToast(msg) {
+  const t = document.createElement('div');
+  t.style.cssText = 'position:fixed;bottom:6.5rem;left:50%;transform:translateX(-50%) translateY(20px);background:var(--verde-ok);color:#fff;font-family:var(--font-u);font-size:0.82rem;letter-spacing:0.15em;padding:0.8rem 2rem;border-radius:var(--r);z-index:600;opacity:0;transition:all 0.35s ease;white-space:nowrap';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  requestAnimationFrame(() => { t.style.opacity='1'; t.style.transform='translateX(-50%) translateY(0)'; });
+  setTimeout(() => { t.style.opacity='0'; setTimeout(()=>t.remove(),400); }, 2500);
+}
+
+/* ═══════════════════════════════════════════
+   CHATBOT — Respuestas programadas
+   El bot busca palabras clave en el mensaje
+   del usuario y elige la respuesta más adecuada.
+═══════════════════════════════════════════ */
+const RESPUESTAS = [
+  { keys:['hola','buenas','hey','buen dia','buenas tardes'],
+    resp:`¡Hola! 🤠 Bienvenido a <strong>El Rancho</strong>. Soy tu asistente vaquero. ¿En qué te puedo ayudar hoy? Puedes preguntarme por productos, tallas, envíos o formas de pago.` },
+  { keys:['pantalon','jean','jeans','mezclilla','pantalones'],
+    resp:`Tenemos pantalones vaqueros disponibles 👖:<br><br>· <strong>Jeans Slim Vaquero</strong> — $849 (hombre, nuevo)<br>· <strong>Pantalón Bootcut Mujer</strong> — $779 (mujer)<br>· <strong>Jeans Skinny Mujer</strong> — $860 (mujer, nuevo)<br>· <strong>Jeans Relaxed Stonewash</strong> — $920 (hombre)<br><br>¿Quieres que te lleve al catálogo?` },
+  { keys:['camisa','blusa','franela','shirt','camisas'],
+    resp:`Camisas western disponibles 👕:<br><br>· <strong>Camisa Western Cuadros</strong> — $599 (oferta!)<br>· <strong>Camisa Denim Chambray</strong> — $650 (top ventas)<br>· <strong>Camisa Lino Western</strong> — $520 (mujer, nuevo)<br>· <strong>Camisa Franela Cuadros</strong> — $675 (hombre, nuevo)<br><br>La Camisa Western Cuadros es la más popular.` },
+  { keys:['botin','botines','bota','botas','calzado','zapato'],
+    resp:`Botines vaqueros disponibles 🥾:<br><br>· <strong>Botín Rodeo Café</strong> — $1,490 (unisex, nuevo)<br>· <strong>Botín Negro Puntera Fina</strong> — $1,290 (oferta!)<br>· <strong>Botín Caballero Tobacco</strong> — $1,650 (hombre, oferta)<br>· <strong>Botín Dama Bordado</strong> — $1,380 (mujer, nuevo)<br><br>¿Prefieres botín para hombre, mujer o unisex?` },
+  { keys:['oferta','descuento','barato','precio','caro'],
+    resp:`Nuestras <strong>ofertas activas</strong> 🏷️:<br><br>· Camisa Western Cuadros: $599 (antes $850)<br>· Botín Negro Puntera Fina: $1,290 (antes $1,700)<br>· Botín Caballero Tobacco: $1,650 (antes $2,100)<br>· Camisa Denim Chambray: $650 (antes $900)<br>· Chaqueta Prairie: $1,150 (antes $1,500)` },
+  { keys:['talla','medida','size','cm','grande','chico','pequeño'],
+    resp:`Para elegir tu talla 📏 te recomiendo:<br><br>1. Mide tu <strong>cintura</strong> en centímetros<br>2. Mide tu <strong>cadera</strong> y largo de pierna<br>3. Compara con la guía de tallas de cada producto<br><br>En caso de duda entre dos tallas, <strong>siempre elige la mayor</strong> en prendas de mezclilla, ya que encogen ligeramente al lavar.` },
+  { keys:['pago','pagar','como pago','transferencia','paypal','tarjeta','oxxo'],
+    resp:`Aceptamos múltiples formas de pago 💳:<br><br>· <strong>Efectivo</strong> en tienda<br>· <strong>Tarjeta</strong> crédito/débito<br>· <strong>Transferencia SPEI</strong><br>· <strong>PayPal</strong><br>· <strong>Mercado Pago</strong><br>· <strong>Oxxo Pay</strong><br><br>¿Cuál prefieres?` },
+  { keys:['envio','envío','entrega','delivery','llegar','tiempo','dias'],
+    resp:`Opciones de entrega 🚚:<br><br>· <strong>Local express</strong>: 2–4 horas (zona local)<br>· <strong>Envío nacional</strong>: 3–7 días hábiles<br>· <strong>Recoger en tienda</strong>: inmediato<br><br>Al confirmar tu pedido te mandamos el número de rastreo por WhatsApp.` },
+  { keys:['devolucion','devolución','cambio','regreso','devolver'],
+    resp:`Nuestra política de devoluciones 🔄:<br><br>Tienes <strong>15 días</strong> desde que recibes el producto. La prenda debe estar sin usar y con etiquetas. El cambio de talla no tiene costo adicional. Escríbenos a nuestro WhatsApp para iniciar el proceso.` },
+  { keys:['mujer','femenino','dama'],
+    resp:`Para mujer tenemos 👩:<br><br>· <strong>Pantalón Bootcut Mujer</strong> — $779<br>· <strong>Jeans Skinny Mujer</strong> — $860 (nuevo)<br>· <strong>Camisa Lino Western</strong> — $520 (nuevo)<br>· <strong>Botín Dama Bordado</strong> — $1,380 (nuevo)<br>· <strong>Botín Negro Puntera Fina</strong> — $1,290 (oferta)<br><br>¿Te llevo al catálogo filtrado por mujer?` },
+  { keys:['hombre','masculino','caballero'],
+    resp:`Para hombre tenemos 🧑:<br><br>· <strong>Jeans Slim Vaquero</strong> — $849 (nuevo)<br>· <strong>Jeans Relaxed Stonewash</strong> — $920<br>· <strong>Camisa Western Cuadros</strong> — $599 (oferta)<br>· <strong>Camisa Franela Cuadros</strong> — $675 (nuevo)<br>· <strong>Botín Caballero Tobacco</strong> — $1,650 (oferta)<br><br>¿Quieres ver alguno en particular?` },
+  { keys:['recomendar','recomienda','elegir','ayuda','no sé','no se','sugerencia'],
+    resp:`¡Con gusto te asesoro! 🤠 Dime:<br><br>1. ¿Es para <strong>hombre</strong>, <strong>mujer</strong> o es <strong>unisex</strong>?<br>2. ¿Qué prenda buscas: <strong>pantalón, camisa, chaqueta</strong> o accesorio?<br>3. ¿Tienes un presupuesto máximo en mente?<br><br>Con esa info te doy la opción perfecta para ti 👌` },
+  { keys:['gracias','ok','perfecto','excelente','bien'],
+    resp:`¡De nada! 😊 Es un placer ayudarte. Si necesitas algo más, aquí estaré. ¡Que disfrutes tu prenda vaquera! 🤠✨` },
+  { keys:['catalogo','catálogo','productos','ver productos'],
+    resp:`Puedes explorar todo nuestro catálogo en la sección <strong>Catálogo</strong> del menú. Ahí puedes filtrar por categoría, tipo de prenda o estado (nuevo/oferta). También puedes hacer clic en cualquier producto para ver todos sus detalles y tallas. ¿Te llevo allá?` },
+];
+
+const RESPUESTA_DEFAULT = `No estoy seguro de cómo ayudarte con eso 🤔. Puedo orientarte sobre:<br><br>· <strong>Productos</strong> disponibles<br>· <strong>Tallas</strong> y medidas<br>· <strong>Envíos</strong> y tiempos<br>· <strong>Formas de pago</strong><br>· <strong>Devoluciones</strong><br><br>¿Sobre cuál de estos temas necesitas información?`;
+
+/* Agrega mensaje al chat */
+function agregarMensaje(texto, tipo) {
+  const cont = document.getElementById('chatMensajes');
+  const div = document.createElement('div');
+  div.className = `chat-msg chat-msg-${tipo}`;
+  div.innerHTML = texto;
+  cont.appendChild(div);
+  cont.scrollTop = cont.scrollHeight;
+}
+
+/* Muestra indicador de "escribiendo..." */
+function mostrarTyping() {
+  const cont = document.getElementById('chatMensajes');
+  const div = document.createElement('div');
+  div.className = 'chat-typing'; div.id = 'chatTyping';
+  div.innerHTML = '<span></span><span></span><span></span>';
+  div.style.display = 'flex';
+  cont.appendChild(div);
+  cont.scrollTop = cont.scrollHeight;
+}
+function ocultarTyping() {
+  const t = document.getElementById('chatTyping');
+  if (t) t.remove();
+}
+
+/* Busca la mejor respuesta según palabras clave */
+function buscarRespuesta(msg) {
+  const norm = msg.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  for (const r of RESPUESTAS) {
+    if (r.keys.some(k => norm.includes(k))) return r.resp;
+  }
+  return RESPUESTA_DEFAULT;
+}
+
+/* Envía mensaje del usuario */
+function enviarMensaje() {
+  const input = document.getElementById('chatInput');
+  const texto = input.value.trim();
+  if (!texto) return;
+  agregarMensaje(texto, 'user');
+  input.value = '';
+  /* Oculta chips después del primer mensaje */
+  document.getElementById('chatChips').style.display = 'none';
+  /* Simula delay de respuesta del bot */
+  mostrarTyping();
+  setTimeout(() => {
+    ocultarTyping();
+    agregarMensaje(buscarRespuesta(texto), 'bot');
+  }, 850 + Math.random() * 600);
+}
+
+/* Respuesta al clic en chip */
+function chipClick(texto) {
+  document.getElementById('chatInput').value = texto;
+  enviarMensaje();
+}
+
+/* Abre/cierra el panel del chat */
+function toggleChat() {
+  const panel = document.getElementById('chatPanel');
+  panel.classList.toggle('abierto');
+  /* Oculta la notificación al abrir */
+  document.querySelector('.chat-notif').style.display = 'none';
+}
+
+/* ─── INICIALIZACIÓN ─── */
+(function init() {
+  renderMiniCarril();
+  renderCatalogo(PRODUCTOS);
+  /* Mensaje de bienvenida del bot */
+  setTimeout(() => {
+    agregarMensaje(`¡Hola! 🤠 Soy <strong>Vaquero</strong>, tu asistente personal en <strong>El Rancho</strong>.<br><br>Puedo ayudarte a encontrar la prenda perfecta, resolver dudas de tallas, envíos o pagos. ¿Por dónde empezamos?`, 'bot');
+  }, 500);
+})();
+</script>
+
+</body>
+</html>
